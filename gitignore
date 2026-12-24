@@ -1,0 +1,21 @@
+# 编译产物
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.lib
+*.dll
+*.log
+*.tlog
+
+# 编辑器
+.vs/
+.vscode/
+*.user
+
+# 系统
+Thumbs.db
+desktop.ini
