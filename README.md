@@ -71,6 +71,24 @@ run_q1.bat
   - `sobel_gx_abs.png`、`sobel_gy_abs.png`、`sobel_magnitude.png`
   - `border_zero_vs_replicate_k15.png`、`border_diff_k15.png`
 
+## 第二题运行方法
+
+在仓库根目录双击：
+
+1. `build_q2.bat` —— 编译 `q2_edge/main.cpp`，生成 `bin/q2.exe`
+2. `run_q2.bat` —— 运行，结果写到 `results/q2/`
+
+## 第二题结果速览
+
+- 自实现 Canny（σ=1.5，双阈值 60/100）与 OpenCV 官方 Canny 对比：
+  - `building.png`：自实现边缘占比 0.0573，官方 0.0575，IoU 0.9368，精确率 0.9693，召回率 0.9655
+  - `pan_town.png`：自实现边缘占比 0.0114，官方 0.0115，IoU 0.8976，精确率 0.9500，召回率 0.9421
+- 结果文件在 `results/q2/`：
+  - `q2_1_blur.png`、`q2_1_grad_mag.png`、`q2_1_grad_dir_color.png`、`q2_1_nms.png`、`q2_1_classes.png`、`q2_1_final_edges.png`
+  - `q2_2_metrics.csv`、`q2_2_<图像>_sobel.png`、`q2_2_<图像>_log.png`、`q2_2_<图像>_mycanny.png`、`q2_2_<图像>_opencv.png`、`q2_2_<图像>_zoom.png`
+  - `q2_3_sigma_grid.png`、`q2_3_sigma_metrics.csv`
+  - `q2_3_threshold_grid.png`、`q2_3_threshold_metrics.csv`
+
 ## 参考资料与工具使用说明
 
 `[待填]`

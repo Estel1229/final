@@ -1,0 +1,7 @@
+image,low,high,edge_ratio,iou_vs_clean
+building_noise_s15,40,80,0.0692992,0.679053
+building_noise_s15,60,120,0.0544489,0.728307
+building_noise_s15,80,160,0.0444508,0.755952
+building_noise_s30,40,80,0.0781912,0.484103
+building_noise_s30,60,120,0.0556452,0.569079
+building_noise_s30,80,160,0.0449885,0.600103

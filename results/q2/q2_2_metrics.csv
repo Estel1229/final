@@ -1,0 +1,9 @@
+image,method,edge_ratio,iou_vs_opencv,precision,recall
+building,sobel,0.173892,0.25837,0.273268,0.825759
+building,log,0.105336,0.210511,0.268908,0.492226
+building,mycanny,0.0573233,0.936804,0.96925,0.965499
+building,opencv,0.0575461,1,1,1
+pan_town,sobel,0.0101089,0.305472,0.499245,0.440413
+pan_town,log,0.0764618,0.0765063,0.0817202,0.545273
+pan_town,mycanny,0.011364,0.897558,0.949983,0.942077
+pan_town,opencv,0.0114594,1,1,1

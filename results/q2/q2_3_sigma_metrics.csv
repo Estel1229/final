@@ -1,0 +1,7 @@
+image,sigma,edge_ratio
+building_noise_s15,0.8,0.0927746
+building_noise_s15,1.5,0.0544489
+building_noise_s15,3,0.0270929
+building_noise_s30,0.8,0.187356
+building_noise_s30,1.5,0.0556452
+building_noise_s30,3,0.026851
