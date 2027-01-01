@@ -3,7 +3,7 @@
 - **姓名**：李印东
 - **学号**：`2551528`
 - **Git 公开仓库链接**：https://github.com/Estel1229/final
-- **报告**：`report/`（待写）
+- **报告**：[report/report.md](report/report.md)（初稿，目前完成第一题，第二、三题待补）
 
 ## 目录结构
 
