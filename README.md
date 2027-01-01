@@ -1,1 +1,74 @@
-# final
+# 数字图像处理 期末大作业
+
+- **姓名**：李印东
+- **学号**：`[待填]`
+- **Git 公开仓库链接**：https://github.com/Estel1229/final
+- **报告**：`report/`（待写）
+
+## 目录结构
+
+```
+final/
+├── README.md
+├── .gitignore
+├── q1_conv_freq/      第一题：空域卷积与频域幅相分析
+├── q2_edge/           第二题：边缘检测与抗噪分析
+├── q3_stitching/      第三题：特征点匹配与多图像拼接
+├── data/q1/           第一题测试图
+├── data/q2/           第二题测试图
+├── data/q3/           第三题自拍图（待拍）
+├── results/q1/        第一题结果
+├── results/q2/
+├── results/q3/
+└── report/            实验报告
+```
+
+## 运行环境
+
+- 操作系统：Windows
+- 编译器：Visual Studio 18 Community，MSVC 14.51.36231（cl.exe，x64）
+- OpenCV：5.0.0（`D:\openCV`）
+
+## 第一题运行方法
+
+在仓库根目录双击：
+
+1. `build_q1.bat` —— 编译 `q1_conv_freq/main.cpp`，生成 `bin/q1.exe`
+2. `run_q1.bat` —— 运行，结果写到 `results/q1/`
+
+命令行方式：
+
+```
+build_q1.bat
+run_q1.bat
+```
+
+## 第一题结果速览
+
+### 1.1 空域卷积（lena_512.png）
+
+| K | σ | 边界 | 最大绝对误差 | RMSE | 直接卷积(ms) | 可分离(ms) | 加速比 |
+|---|---|---|---|---|---|---|---|
+| 5 | 0.667 | 补零 | 1.42e-13 | 2.89e-14 | 38.4 | 15.8 | 2.43 |
+| 5 | 0.667 | 复制 | 1.42e-13 | 2.90e-14 | 48.5 | 19.1 | 2.53 |
+| 15 | 2.333 | 补零 | 3.98e-13 | 7.03e-14 | 275.2 | 35.2 | 7.82 |
+| 15 | 2.333 | 复制 | 3.98e-13 | 7.12e-14 | 296.6 | 33.9 | 8.75 |
+| 31 | 5.000 | 补零 | 8.24e-13 | 1.36e-13 | 776.1 | 45.3 | 17.13 |
+| 31 | 5.000 | 复制 | 8.24e-13 | 1.39e-13 | 1069.7 | 78.0 | 13.71 |
+
+（耗时是本机一次运行的结果，具体数值会随机器负载变化。）
+
+### 1.2 频域幅相分析（lena_256 / cameraman_256）
+
+- 完整重建最大绝对误差：lena = 1.14e-13，cameraman = 1.14e-13
+- 结果图：`results/q1/`
+  - `lena_logmag.png`、`lena_phase.png`、`camera_logmag.png`、`camera_phase.png`
+  - `recon_full_lena.png`、`recon_full_camera.png`
+  - `recon_mag_only_lena.png`、`recon_phase_only_lena.png`
+  - `swap_lenaMag_camPhase.png`、`swap_camMag_lenaPhase.png`
+  - `sobel_gx_abs.png`、`sobel_gy_abs.png`、`sobel_magnitude.png`
+  - `border_zero_vs_replicate_k15.png`、`border_diff_k15.png`
+
+## 参考资料与工具使用说明
+
+`[待填]`
