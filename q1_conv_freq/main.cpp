@@ -161,7 +161,7 @@ static cv::Mat toU8Stretch(const cv::Mat &f)
 static double nowMs()
 {
     using namespace std::chrono;
-    return duration<double, std::milli>(high_resolution_clock::now().time_since_epoch()).count();
+    return duration<double, std::milli>(steady_clock::now().time_since_epoch()).count();
 }
 
 // ------------------------- Q1.2 频域 -------------------------
@@ -266,7 +266,7 @@ int main()
                 cv::Mat s0 = conv2D_separable(f, k1d, bm);
 
                 double tDirect = 0.0, tSep = 0.0;
-                const int runs = 3;
+                const int runs = 5;
                 cv::Mat direct, sep;
                 for (int r = 0; r < runs; ++r)
                 {
@@ -314,9 +314,16 @@ int main()
         }
         csv.close();
 
-        // Sobel
-        cv::Mat gx = (cv::Mat_<double>(3, 3) << -1, 0, 1, -2, 0, 2, -1, 0, 1);
-        cv::Mat gy = (cv::Mat_<double>(3, 3) << -1, -2, -1, 0, 0, 0, 1, 2, 1);
+        // Sobel：由一维平滑核 [1,2,1] 与一维差分核 [-1,0,1] 的外积构造
+        const double sm[3] = {1, 2, 1};
+        const double df[3] = {-1, 0, 1};
+        cv::Mat gx(3, 3, CV_64F), gy(3, 3, CV_64F);
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+            {
+                gx.at<double>(i, j) = sm[i] * df[j];  // 水平梯度：行平滑 × 列差分
+                gy.at<double>(i, j) = df[i] * sm[j];  // 竖直梯度：行差分 × 列平滑
+            }
         cv::Mat SobX = conv2D_direct(f, gx, 1);
         cv::Mat SobY = conv2D_direct(f, gy, 1);
         cv::Mat mag;
