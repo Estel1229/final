@@ -43,6 +43,8 @@ build_q1.bat
 run_q1.bat
 ```
 
+> 说明：`q1_conv_freq/plot_q1_metrics.py` 只用于把 `results/q1/q1_1_metrics.csv` 画成耗时对比图（`results/q1/q1_1_timing_chart.png`），不参与卷积与 DFT 的核心计算；核心算法全部在 `q1_conv_freq/main.cpp` 中。
+
 ## 第一题结果速览
 
 ### 1.1 空域卷积（lena_512.png）
