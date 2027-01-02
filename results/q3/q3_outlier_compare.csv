@@ -1,0 +1,3 @@
+pair,method,matches,inliers,inlier_ratio,mean_reproj_err_all,mean_reproj_err_inliers
+1-2,LS,2658,NA,NA,244.776,NA
+1-2,RANSAC,2658,1801,0.677577,130.412,0.876249

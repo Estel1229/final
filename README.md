@@ -3,7 +3,7 @@
 - **姓名**：李印东
 - **学号**：`2551528`
 - **Git 公开仓库链接**：https://github.com/Estel1229/final
-- **报告**：[report/report.md](report/report.md)（初稿，目前完成第一题，第二、三题待补）
+- **报告**：[report/report.md](report/report.md)（已完成三题）
 
 ## 目录结构
 
@@ -89,6 +89,35 @@ run_q1.bat
   - `q2_3_sigma_grid.png`、`q2_3_sigma_metrics.csv`
   - `q2_3_threshold_grid.png`、`q2_3_threshold_metrics.csv`
 
+## 第三题运行方法
+
+在仓库根目录双击：
+
+1. `build_q3.bat` —— 编译 `q3_stitching/main.cpp`，生成 `bin/q3.exe`
+2. `run_q3.bat` —— 运行，结果写到 `results/q3/`
+
+## 第三题结果速览
+
+- 数据：图书馆公告栏海报 4 张（`data/q3/q3-1.jpg`～`q3-4.jpg`），原图 5712×4284，程序按长边 1200 缩放到 1200×900
+- SIFT 关键点数：4963、6030、4988、2536
+- 相邻图像 RANSAC 单应估计（r=0.75）：
+  - 1-2：1990 对匹配，1695 个内点，内点率 0.8518，平均重投影误差 0.884 px
+  - 2-3：1969 对匹配，1802 个内点，内点率 0.9152，平均重投影误差 0.882 px
+  - 3-4：1264 对匹配，1110 个内点，内点率 0.8782，平均重投影误差 1.115 px
+- 以第 2 张为基准，全局画布 4671×2319，输出 `results/q3/q3_panorama.png`
+- 结果文件在 `results/q3/`：
+  - `q3_inputs_grid.png`、`q3_keypoints_grid.png`
+  - `q3_1_2_basic.png`、`q3_1_2_ratio_060.png`、`q3_1_2_ratio_075.png`、`q3_1_2_ratio_090.png`
+  - `q3_1_2_ransac.png`、`q3_2_3_ransac.png`、`q3_3_4_ransac.png`、`q3_ls_vs_ransac.png`
+  - `q3_panorama.png`、`q3_seam_zoom_1.png`、`q3_seam_zoom_2.png`
+  - `q3_input_meta.csv`、`q3_matches.csv`、`q3_homography.csv`、`q3_outlier_compare.csv`、`q3_global_homography.csv`
+
 ## 参考资料与工具使用说明
 
-`[待填]`
+- 张绍明：《数字图像处理》课程课件及课程公开仓库 `zhangshaoming-tongji/DIP`。
+- Rafael C. Gonzalez, Richard E. Woods. *Digital Image Processing*, 4th edition.
+- John Canny. A Computational Approach to Edge Detection, 1986.
+- David G. Lowe. Distinctive Image Features from Scale-Invariant Keypoints, 2004.
+- Martin A. Fischler, Robert C. Bolles. Random Sample Consensus, 1981.
+- OpenCV 官方文档：`cv::SIFT`、`cv::BFMatcher`、`cv::findHomography`、`cv::warpPerspective` 等。
+- 代码调试、报错解释和报告文字整理使用了人工智能助手辅助；实验数据由本机运行生成。
