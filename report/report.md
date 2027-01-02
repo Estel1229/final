@@ -354,35 +354,39 @@ Canny 自实现参数：高斯平滑 `σ = 1.5`，双阈值 `60/100`。对比实
 
 *图 23 building.png：LoG 过零点*
 
+![building 自实现 Canny](../results/q2/q2_2_building_mycanny.png)
+
+*图 24 building.png：自实现 Canny（与图 21 逐像素相同，原因见正文说明）*
+
 ![building OpenCV Canny](../results/q2/q2_2_building_opencv.png)
 
-*图 24 building.png：OpenCV 官方 Canny*
+*图 25 building.png：OpenCV 官方 Canny*
 
 ![pan_town Sobel](../results/q2/q2_2_pan_town_sobel.png)
 
-*图 25 pan_town.png：Sobel 单阈值*
+*图 26 pan_town.png：Sobel 单阈值*
 
 ![pan_town LoG](../results/q2/q2_2_pan_town_log.png)
 
-*图 26 pan_town.png：LoG 过零点*
+*图 27 pan_town.png：LoG 过零点*
 
 ![pan_town 自实现 Canny](../results/q2/q2_2_pan_town_mycanny.png)
 
-*图 27 pan_town.png：自实现 Canny*
+*图 28 pan_town.png：自实现 Canny*
 
 ![pan_town OpenCV Canny](../results/q2/q2_2_pan_town_opencv.png)
 
-*图 28 pan_town.png：OpenCV 官方 Canny*
+*图 29 pan_town.png：OpenCV 官方 Canny*
 
 ![building 局部放大对比](../results/q2/q2_2_building_zoom.png)
 
-*图 29 building.png 局部区域 3 倍放大对比（四种方法）*
+*图 30 building.png 局部区域 3 倍放大对比（四种方法）*
 
 ![pan_town 局部放大对比](../results/q2/q2_2_pan_town_zoom.png)
 
-*图 30 pan_town.png 局部区域 3 倍放大对比（四种方法）*
+*图 31 pan_town.png 局部区域 3 倍放大对比（四种方法）*
 
-图 22～图 28 为两幅图像上四种方法的完整结果。其中，Q2.1 与 Q2.2 对 `building.png` 使用的是完全相同的图像、σ=1.5 和双阈值 60/100，因此 Q2.2 中自实现 Canny 的输出与图 21 逐像素相同；这不是重复计算错误，而是相同输入和相同参数下的必然结果。为避免同一结果在报告中重复出现，这里不再重复放置，只引用图 21。图 29～图 30 为典型局部区域 3 倍放大对比（局部区域取 `(x=200, y=120, w=200, h=150)`，两幅图使用同一局部范围；局部放大不是重复全图）。定量结果如下：
+图 22～图 29 为两幅图像上四种方法的完整结果。其中，Q2.1 与 Q2.2 对 `building.png` 使用的是完全相同的图像、σ=1.5 和双阈值 60/100，因此 Q2.2 中自实现 Canny 的输出与图 21 逐像素相同；这不是重复计算错误，而是相同输入和相同参数下的必然结果。为方便在 Q2.2 中直接并排比较四种方法，图 24 仍然保留，并在图注中注明它与图 21 相同。图 30～图 31 为典型局部区域 3 倍放大对比（局部区域取 `(x=200, y=120, w=200, h=150)`，两幅图使用同一局部范围；局部放大不是重复全图）。定量结果如下：
 
 *表 2 building/pan_town 上四种边缘检测方法的定量对比*
 
@@ -405,13 +409,13 @@ Canny 自实现参数：高斯平滑 `σ = 1.5`，双阈值 `60/100`。对比实
 
 ![σ 网格对比图](../results/q2/q2_3_sigma_grid.png)
 
-*图 31 固定阈值 60/120 时不同 σ 的网格对比（上排 s15，下排 s30）*
+*图 32 固定阈值 60/120 时不同 σ 的网格对比（上排 s15，下排 s30）*
 
 ![阈值网格对比图](../results/q2/q2_3_threshold_grid.png)
 
-*图 32 固定 σ=1.5 时不同阈值组合的网格对比（上排 s15，下排 s30）*
+*图 33 固定 σ=1.5 时不同阈值组合的网格对比（上排 s15，下排 s30）*
 
-图 31 为固定阈值 60/120 时不同 σ 的网格结果，图 32 为固定 σ=1.5 时不同阈值的网格结果。两者对应不同的控制变量实验，不是重复放图。定量数据如下：
+图 32 为固定阈值 60/120 时不同 σ 的网格结果，图 33 为固定 σ=1.5 时不同阈值的网格结果。两者对应不同的控制变量实验，不是重复放图。定量数据如下：
 
 *表 3 固定阈值 60/120 时不同 σ 的边缘像素占比*
 
