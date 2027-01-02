@@ -23,14 +23,14 @@ theory = [k / 2.0 for k in Ks]
 plt.rcParams.update({
     "font.sans-serif": ["Microsoft YaHei", "SimHei", "DejaVu Sans"],
     "axes.unicode_minus": False,
-    "font.size": 10,
+    "font.size": 11,
 })
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(12, 5.2), gridspec_kw={"width_ratios": [1.12, 1.0]}
+    1, 2, figsize=(13, 5.8), gridspec_kw={"width_ratios": [1.12, 1.0]}
 )
 fig.suptitle("Q1.1 直接卷积 vs 可分离卷积：耗时与加速比（K=5, 15, 31）",
-             fontsize=15, fontweight="bold")
+             fontsize=16, fontweight="bold")
 
 x = np.arange(len(Ks))
 width = 0.34
@@ -49,18 +49,18 @@ for bars in (bars1, bars2):
         h = bar.get_height()
         ax1.annotate(f"{h:.1f}",
                      xy=(bar.get_x() + bar.get_width() / 2, h),
-                     xytext=(0, 4), textcoords="offset points",
-                     ha="center", va="bottom", fontsize=9)
+                     xytext=(0, 5), textcoords="offset points",
+                     ha="center", va="bottom", fontsize=10)
 
 ax2.plot(Ks, speed_zero, marker="o", linewidth=2, label="补零边界", color="#2F855A")
 ax2.plot(Ks, speed_rep, marker="s", linewidth=2, label="复制边界", color="#C53030")
 ax2.plot(Ks, theory, "--", linewidth=1.5, label="理论 K/2", color="#718096")
 for k, v in zip(Ks, speed_zero):
-    ax2.annotate(f"{v:.2f}", (k, v), xytext=(0, 8), textcoords="offset points",
-                 ha="center", va="bottom", fontsize=9, color="#2F855A")
+    ax2.annotate(f"{v:.2f}", (k, v), xytext=(0, 9), textcoords="offset points",
+                 ha="center", va="bottom", fontsize=10, color="#2F855A")
 for k, v in zip(Ks, speed_rep):
-    ax2.annotate(f"{v:.2f}", (k, v), xytext=(0, -14), textcoords="offset points",
-                 ha="center", va="top", fontsize=9, color="#C53030")
+    ax2.annotate(f"{v:.2f}", (k, v), xytext=(0, -15), textcoords="offset points",
+                 ha="center", va="top", fontsize=10, color="#C53030")
 ax2.set_xticks(Ks)
 ax2.set_xlabel("卷积核边长 K")
 ax2.set_ylabel("加速比（直接 / 可分离）")
